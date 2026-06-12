@@ -427,7 +427,11 @@ var responseRegex = regexp.MustCompile(`@(Success|Failure)\s+(\d+)\s+\{(\w+)\}\s
 func (p *Parser) parseResponse(line string, isSuccess bool) (int, model.Response) {
 	matches := responseRegex.FindStringSubmatch(line)
 	if len(matches) < 5 {
-		parts := strings.Fields(strings.TrimPrefix(line, isSuccess ? "@Success" : "@Failure"))
+		prefix := "@Failure"
+		if isSuccess {
+			prefix = "@Success"
+		}
+		parts := strings.Fields(strings.TrimPrefix(line, prefix))
 		if len(parts) >= 2 {
 			if code, err := strconv.Atoi(parts[0]); err == nil {
 				desc := strings.Join(parts[1:], " ")

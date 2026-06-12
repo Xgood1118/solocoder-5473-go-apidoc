@@ -7,7 +7,6 @@ import (
 	"os"
 	"strconv"
 	"sync"
-	"time"
 
 	"github.com/yourteam/apidoc/internal/diff"
 	"github.com/yourteam/apidoc/internal/mock"

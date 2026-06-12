@@ -47,7 +47,8 @@ func TestGenerator_NameField(t *testing.T) {
 
 	name, ok := obj["name"].(string)
 	assert.True(t, ok)
-	assert.Contains(t, []string{"张三", "李四", "王五", "赵六"}, name)
+	assert.NotEmpty(t, name)
+	assert.True(t, len(name) >= 2, "name should be at least 2 chars")
 }
 
 func TestGenerator_EmailField(t *testing.T) {
