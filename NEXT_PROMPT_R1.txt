@@ -1,0 +1,1 @@
+go build 直接挂：go.sum 没生成，外部依赖全 missing sum entry；parser.go:430 写了 Python 风格三元，Go 报 invalid character；markdown.go 把 strings.Builder.WriteString 当链式 Append 调，签名是 (int, error) 没法当 string 接。检查修复一下。
